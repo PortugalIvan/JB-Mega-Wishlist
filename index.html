@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JB Mega Wishlist - Exchange Gift Edition</title>
+    <!-- Font Awesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Font for energetic look (using Inter from the previous file for consistency) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Jollibee Red Gradient */
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #D62725 0%, #F14947 100%); 
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated background (using White/Yellow bubbles for contrast) */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 210, 0, 0.15); /* Jollibee Yellow hint */
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: float 10s infinite ease-in-out;
+            box-shadow: 0 0 15px rgba(255, 210, 0, 0.5);
+        }
+
+        .bubble:nth-child(1) { width: 80px; height: 80px; left: 10%; top: 10%; animation-duration: 15s; }
+        .bubble:nth-child(2) { width: 60px; height: 60px; left: 80%; top: 20%; animation-duration: 18s; }
+        .bubble:nth-child(3) { width: 100px; height: 100px; left: 50%; top: 50%; animation-duration: 20s; }
+        .bubble:nth-child(4) { width: 70px; height: 70px; left: 20%; top: 70%; animation-duration: 16s; }
+        .bubble:nth-child(5) { width: 90px; height: 90px; left: 85%; top: 65%; animation-duration: 22s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+            25% { transform: translateY(-30px) translateX(20px) scale(1.05); }
+            50% { transform: translateY(-60px) translateX(-20px) scale(0.95); }
+            75% { transform: translateY(-30px) translateX(20px) scale(1.05); }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 1;
+            animation: slideDown 0.8s ease;
+            max-width: 600px;
+            padding: 40px;
+            /* White box effect for professionalism */
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .logo-container {
+            margin-bottom: 40px;
+            position: relative; /* Needed for absolute icon alignment */
+            width: 100%;
+        }
+
+        .logo-icon {
+            font-size: 6rem;
+            color: #FFD200; /* Jollibee Yellow */
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+            display: inline-block;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Specific CSS for the layered icons for better alignment */
+        .icon-layer {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3.5rem; /* Smaller inner icon */
+            color: #D62725; /* Red inner icon */
+        }
+        .main-icon {
+             /* Wrapper for the main icon/star to center the animation */
+             display: inline-block;
+             position: relative;
+        }
+
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px #D62725; /* Red outline for white text */
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #FFD200; /* Jollibee Yellow */
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .description {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 50px;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            /* Yellow/Gold Gradient Button */
+            background: linear-gradient(135deg, #FFD200 0%, #FFB800 100%); 
+            color: #D62725; /* Red text for maximum contrast */
+            border: none;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 40px rgba(255, 210, 0, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            animation: slideUp 0.8s ease;
+            text-transform: uppercase;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(255, 210, 0, 0.6);
+            background: linear-gradient(135deg, #FFB800 0%, #FFD200 100%);
+        }
+
+        .cta-button:active {
+            transform: translateY(-2px);
+        }
+
+        .cta-button i {
+            font-size: 1.3rem;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+            animation: slideUp 1s ease;
+        }
+
+        .feature-item {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .feature-item i {
+            font-size: 1.5rem;
+            color: #FFD200; /* Jollibee Yellow Accent */
+        }
+
+        @media (max-width: 600px) {
+            .title { font-size: 2.5rem; }
+            .subtitle { font-size: 1.1rem; }
+            .cta-button { padding: 15px 40px; font-size: 1rem; }
+            .container { padding: 20px; }
+            .features { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <div class="container">
+        <div class="logo-container">
+            <!-- Icon cluster for better professionalism and alignment -->
+            <div class="main-icon">
+                <i class="fas fa-star logo-icon"></i>
+                <i class="fas fa-gift icon-layer"></i>
+            </div>
+        </div>
+
+        <h1 class="title">JB Mega Wishlist Portal</h1>
+        <p class="subtitle">2025 Exchange Gift Edition</p>
+        <p class="description">
+            This is the official list where everyone can post their wishes for the exchange gift. Add your dream gift, view what others want, and spread the joy!
+        </p>
+
+        <button class="cta-button" onclick="goToWishlist()">
+            <i class="fas fa-list-alt"></i>
+            View Wishlist Dashboard
+        </button>
+
+        <div class="features">
+            <div class="feature-item">
+                <i class="fas fa-heart"></i>
+                <span>Easy Wish Submission</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-user-friends"></i>
+                <span>See Everyone's Wishes</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Real-Time Updates</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToWishlist() {
+            // Redirect to the main dashboard file
+            window.location.href = 'wishlist_dashboard.html';
+        }
+    </script>
+</body>
+</html>

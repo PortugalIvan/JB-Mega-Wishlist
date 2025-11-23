@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JB Mega Wishlist - Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Using Poppins for a clean, friendly look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Jollibee Theme Colors (Closer to the reference image) */
+        :root {
+            --jolly-red: #e53935; /* Bright, Primary Jollibee Red */
+            --jolly-dark-red: #c62828; /* Deeper Red for contrast */
+            --jolly-yellow-orange: #ffb300; /* Richer, Orangey Yellow for buttons */
+            --jolly-white: #ffffff; /* Clean White for card background */
+            --jolly-dark: #333333;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Gradient background to match the reference image */
+            background: linear-gradient(135deg, #f44336 0%, var(--jolly-dark-red) 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+            overflow-x: hidden;
+            color: var(--jolly-dark);
+            position: relative;
+        }
+
+        /* Subtle background circles (simplified to match the image aesthetic) */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            filter: blur(10px);
+            z-index: 0;
+        }
+        body::before {
+            top: 10%;
+            left: 5%;
+        }
+        body::after {
+            bottom: 15%;
+            right: 8%;
+            width: 200px;
+            height: 200px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative; /* To keep content above pseudo elements */
+            z-index: 1;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 10px 0;
+            border-bottom: 3px solid var(--jolly-yellow-orange);
+            animation: slideDown 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+
+        .nav-brand {
+            color: var(--jolly-white);
+            font-size: 2.2rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+        }
+
+        .nav-brand i {
+            font-size: 2.5rem;
+            color: var(--jolly-yellow-orange);
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+        }
+
+        .btn-home {
+            background: var(--jolly-yellow-orange);
+            color: var(--jolly-dark);
+            border: 2px solid var(--jolly-white);
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-home:hover {
+            background: var(--jolly-white);
+            color: var(--jolly-dark-red);
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            color: var(--jolly-white);
+            margin-bottom: 50px;
+            animation: slideDown 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: var(--jolly-white);
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 400;
+        }
+
+        /* Top Controls */
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 50px;
+            gap: 30px;
+            flex-wrap: wrap;
+            animation: slideUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+
+        /* Primary Button: Add Wish */
+        .btn-add {
+            background: var(--jolly-yellow-orange);
+            color: var(--jolly-dark);
+            border: 3px solid var(--jolly-white);
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-transform: uppercase;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-5px) scale(1.02);
+            background: #ffc72c; /* Slightly brighter yellow on hover */
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .stats {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            color: var(--jolly-dark-red);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            border: 2px solid var(--jolly-yellow-orange);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Wishlist Grid */
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .wish-card {
+            background: var(--jolly-white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid #f0f0f0;
+        }
+
+        .wish-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: var(--jolly-red);
+            transition: background 0.3s ease;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+        }
+
+        .wish-header {
+            background: #f9f9f9; /* Light background for the header area */
+            color: var(--jolly-dark);
+            padding: 20px 25px;
+            border-bottom: 2px solid var(--jolly-yellow-orange);
+        }
+
+        .wish-number {
+            display: inline-block;
+            background: var(--jolly-dark-red);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .wish-body {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .wish-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--jolly-dark);
+            margin-bottom: 15px;
+            line-height: 1.4;
+            word-break: break-word;
+            max-height: 80px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+
+        .wish-meta {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .wish-by {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--jolly-dark);
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .wish-by i {
+            color: var(--jolly-red);
+            font-size: 1.2rem;
+        }
+
+        .wish-by-name {
+            font-weight: 700;
+            color: var(--jolly-red);
+        }
+
+        .wish-date {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .wish-date i {
+            color: var(--jolly-yellow-orange);
+        }
+
+        .wish-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: auto;
+        }
+
+        .btn-edit, .btn-delete {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .btn-edit {
+            background: var(--jolly-yellow-orange);
+            color: var(--jolly-dark);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-edit:hover {
+            transform: translateY(-2px);
+            background: #ffc72c;
+            box-shadow: 0 6px 15px rgba(255, 179, 0, 0.6);
+        }
+
+        .btn-delete {
+            background: var(--jolly-red);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-2px);
+            background: var(--jolly-dark-red);
+            box-shadow: 0 6px 15px rgba(229, 57, 53, 0.6);
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 100px 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 3px dashed var(--jolly-yellow-orange);
+        }
+
+        .empty-state i {
+            font-size: 5rem;
+            color: var(--jolly-red);
+            margin-bottom: 25px;
+            opacity: 0.8;
+        }
+
+        .empty-state h2 {
+            font-size: 2rem;
+            color: var(--jolly-dark);
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #999;
+            font-size: 1.1rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            animation: fadeIn 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: var(--jolly-white);
+            padding: 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            animation: modalPop 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            border: 5px solid var(--jolly-red);
+        }
+
+        .modal-header {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--jolly-red);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-shadow: 1px 1px 0 var(--jolly-yellow-orange);
+        }
+
+        .modal-header i {
+            color: var(--jolly-yellow-orange);
+            font-size: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            color: var(--jolly-dark);
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--jolly-red);
+            box-shadow: 0 0 0 4px rgba(229, 57, 53, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+            font-family: inherit;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .btn-save, .btn-cancel {
+            flex: 1;
+            padding: 16px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .btn-save {
+            background: var(--jolly-red);
+            box-shadow: 0 5px 15px rgba(229, 57, 53, 0.4);
+        }
+
+        .btn-save:hover {
+            transform: translateY(-3px);
+            background: var(--jolly-dark-red);
+            box-shadow: 0 8px 20px rgba(229, 57, 53, 0.6);
+        }
+
+        .btn-cancel {
+            background: #bdbdbd;
+            color: var(--jolly-dark);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-cancel:hover {
+            background: #9e9e9e;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.8) translateY(50px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .wishlist-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .modal-content {
+                width: 100%;
+                padding: 30px 20px;
+            }
+
+            .controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn-add, .stats {
+                width: 100%;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-brand {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <div class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-gift"></i> JB Mega Wishlist
+            </div>
+            <button class="btn-home" onclick="goHome()">
+                <i class="fas fa-home"></i> Home
+            </button>
+        </div>
+
+        <!-- Header -->
+<div class="header">
+    <h1>
+        <img src="jollibee.png" 
+             alt="Jollibee" 
+             style="height:100px; vertical-align:middle; margin-right:15px;">
+        Team Mega Wishlist
+    </h1>
+    <p>See what everyone is wishing for!</p>
+</div>
+
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn-add" onclick="openModal()">
+                <i class="fas fa-plus"></i> Add Your Wish
+            </button>
+            <div class="stats">
+                <i class="fas fa-heart"></i> Total Wishes: <span id="wish-count">0</span>
+            </div>
+        </div>
+
+        <!-- Wishlist Grid -->
+        <div class="wishlist-grid" id="wishlist-container">
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h2>No Wishes Yet</h2>
+                <p>Be the first to add a wish!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-star"></i>
+                <span id="modal-title">Add Your Wish</span>
+            </div>
+            <form onsubmit="saveWish(event)">
+                <div class="form-group">
+                    <label for="wish-input">What's Your Wish? *</label>
+                    <textarea id="wish-input" placeholder="Share your dream..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="name-input">Your Name *</label>
+                    <input type="text" id="name-input" placeholder="How should we call you?" required>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-save">
+                        <i class="fas fa-check"></i> Save Wish
+                    </button>
+                    <button type="button" class="btn-cancel" onclick="closeModal()">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC (Remains UNCHANGED) ---
+
+        let wishes = [];
+        let editingId = null;
+
+        // Load wishes from localStorage
+        function loadWishes() {
+            const saved = localStorage.getItem('jb_wishes');
+            wishes = saved ? JSON.parse(saved) : [];
+            renderWishes();
+        }
+
+        // Save wishes to localStorage
+        function saveWishesToStorage() {
+            localStorage.setItem('jb_wishes', JSON.stringify(wishes));
+        }
+
+        // Render all wishes
+        function renderWishes() {
+            const container = document.getElementById('wishlist-container');
+            document.getElementById('wish-count').textContent = wishes.length;
+
+            if (wishes.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h2>No Wishes Yet</h2>
+                        <p>Be the first to add a wish!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Render in reverse order to show newest first
+            const sortedWishes = [...wishes].sort((a, b) => b.id - a.id);
+
+            container.innerHTML = sortedWishes.map((wish, index) => `
+                <div class="wish-card">
+                    <div class="wish-header">
+                        <div class="wish-number">Wish #${sortedWishes.length - index}</div>
+                    </div>
+                    <div class="wish-body">
+                        <h3 class="wish-title">${escapeHtml(wish.wish)}</h3>
+                        <div class="wish-meta">
+                            <div class="wish-by">
+                                <i class="fas fa-user-circle"></i>
+                                <div>
+                                    <span class="wish-by-name">${escapeHtml(wish.submittedBy)}</span>
+                                </div>
+                            </div>
+                            <div class="wish-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                ${formatDate(wish.createdAt)}
+                            </div>
+                        </div>
+                        <div class="wish-actions">
+                            <button class="btn-edit" onclick="editWish(${wish.id})">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn-delete" onclick="deleteWish(${wish.id})">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Open modal
+        function openModal() {
+            editingId = null;
+            document.getElementById('modal-title').textContent = 'Add Your Wish';
+            document.getElementById('wish-input').value = '';
+            document.getElementById('name-input').value = '';
+            document.getElementById('modal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // Save wish
+        function saveWish(event) {
+            event.preventDefault();
+
+            const wish = document.getElementById('wish-input').value.trim();
+            const submittedBy = document.getElementById('name-input').value.trim();
+
+            if (!wish || !submittedBy) {
+                // Use a custom message box instead of alert()
+                showCustomMessage('Error: Please fill in all fields.', 'error');
+                return;
+            }
+
+            if (editingId) {
+                const wishIndex = wishes.findIndex(w => w.id === editingId);
+                wishes[wishIndex] = {
+                    ...wishes[wishIndex],
+                    wish,
+                    submittedBy,
+                    updatedAt: new Date().toISOString()
+                };
+            } else {
+                wishes.unshift({
+                    id: Date.now(),
+                    wish,
+                    submittedBy,
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                });
+            }
+
+            saveWishesToStorage();
+            renderWishes();
+            closeModal();
+            showCustomMessage('Success! Your wish has been saved.', 'success');
+        }
+
+        // Edit wish
+        function editWish(id) {
+            const wish = wishes.find(w => w.id === id);
+            if (!wish) return;
+
+            editingId = id;
+            document.getElementById('modal-title').textContent = 'Edit Your Wish';
+            document.getElementById('wish-input').value = wish.wish;
+            document.getElementById('name-input').value = wish.submittedBy;
+            document.getElementById('modal').classList.add('active');
+        }
+
+        // Delete wish (simplified deletion without a custom modal for now)
+        function deleteWish(id) {
+             // In a real application, replace this with a custom confirmation modal
+            if (window.confirm('Are you sure you want to delete this wish?')) {
+                wishes = wishes.filter(w => w.id !== id);
+                saveWishesToStorage();
+                renderWishes();
+                showCustomMessage('Wish deleted successfully.', 'info');
+            }
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        // Escape HTML
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        // Navigate (simple placeholder)
+        function goHome() {
+            // Placeholder for navigation, in a real app this would route to a different view
+            window.location.href = 'index.html';
+        }
+
+        // Simple custom message box (replacement for alert)
+        function showCustomMessage(message, type) {
+            console.log(`${type.toUpperCase()}: ${message}`);
+            // If you want to visually display this, you would append a div to the body
+            // with appropriate styling (red for error, green for success, etc.)
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Initialize
+        loadWishes();
+    </script>
+</body>
+</html>
